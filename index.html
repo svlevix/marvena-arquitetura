@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marvena Arquitetura — Projetos residenciais e comerciais</title>
+<meta name="description" content="Estúdio de arquitetura para casas, reformas estruturais e espaços comerciais, do estudo do terreno ao caderno executivo em 4 etapas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marvena Arquitetura — Projetos residenciais e comerciais">
+<meta property="og:description" content="Projetos de casas, reformas estruturais e espaços de trabalho em 4 etapas, do levantamento do terreno ao executivo de obra.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<!-- <link rel="canonical" href="https://marvena.example/"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000000;
+  --surface: #0c0c0c;
+  --surface-2: #141414;
+  --ink: #ffffff;
+  --muted: rgba(255, 255, 255, 0.56);
+  --faint: rgba(255, 255, 255, 0.36);
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --error: #ff6b6b;
+  --font-display: "Geist", "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Geist", "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --pad-x: 20px;
+  --gutter: 6px;
+  --nav-h: 52px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--pad-x);
+  z-index: 100;
+  background: #ffffff;
+  color: #000000;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.skip-link:focus { top: 12px; }
+
+/* ----------------------------------------------------------------
+   FIXED TOP NAVIGATION (mix-blend-mode: difference, 50% spine)
+---------------------------------------------------------------- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 var(--pad-x);
+  mix-blend-mode: difference;
+  color: #ffffff;
+  pointer-events: none;
+}
+.nav * { pointer-events: auto; }
+.nav__left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.nav__right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: calc(var(--gutter) / 2);
+}
+.nav__brand {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nav__link, .nav__cta {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.nav__toggle {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Split-character vertical stagger roll on hover */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.18;
+  vertical-align: bottom;
+}
+.roll__char {
+  display: inline-block;
+  position: relative;
+  transition: transform 420ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 16ms);
+}
+.roll__char::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .roll:hover .roll__char,
+  a:hover > .roll .roll__char {
+    transform: translateY(-100%);
+  }
+}
+
+/* Mobile sheet */
+.mobile-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px var(--pad-x) 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease);
+}
+.mobile-sheet.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+.mobile-sheet__close {
+  background: none;
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.mobile-sheet__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mobile-sheet__nav a {
+  font-size: 38px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-sheet__foot {
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* ----------------------------------------------------------------
+   HERO — Full-bleed 100svh architectural visual + 50% spine title
+---------------------------------------------------------------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  width: 100%;
+  overflow: hidden;
+  background: #000000;
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  transform: scale(1.03);
+  animation: heroSettle 1.4s var(--ease) forwards;
+}
+@keyframes heroSettle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.24) 0%,
+    rgba(0, 0, 0, 0.04) 42%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+  pointer-events: none;
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  padding: 0 var(--pad-x) 44px;
+}
+.hero__meta {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  padding-bottom: 14px;
+}
+.hero__title-col {
+  padding-left: calc(var(--gutter) / 2);
+}
+.hero__h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 8.6vw, 128px);
+  font-weight: 300;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  animation: riseIn 950ms var(--ease) both;
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------------------------------------------
+   EDITORIAL OVERVIEW (INFO + INDENTED STATEMENT + 2x2 METADATA)
+---------------------------------------------------------------- */
+.overview {
+  padding: 136px var(--pad-x) 148px;
+}
+.overview__top {
+  display: grid;
+  grid-template-columns: minmax(140px, 224px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.2;
+  padding-top: 8px;
+}
+.eyebrow--muted { color: var(--muted); padding-top: 0; }
+
+.statement {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.35vw, 48px);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+  text-indent: clamp(48px, 11vw, 168px);
+  max-width: 1160px;
+}
+
+.meta-spine {
+  margin-top: 120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.meta-grid {
+  grid-column: 2;
+  padding-left: calc(var(--gutter) / 2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 36px;
+}
+.meta-item dt {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.meta-item dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.meta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: border-color 180ms var(--ease), opacity 180ms var(--ease);
+}
+.meta-link:hover { border-color: #ffffff; }
+
+/* ----------------------------------------------------------------
+   EDITORIAL GALLERY (Full-bleed + 2-column 6px gutter)
+---------------------------------------------------------------- */
+.gallery {
+  padding: 0 var(--pad-x);
+  display: grid;
+  gap: var(--gutter);
+}
+.gallery__wide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.4;
+  overflow: hidden;
+  background: var(--surface);
+}
+.gallery__wide img,
+.gallery__cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gallery__wide:hover img,
+  .gallery__cell:hover img {
+    transform: scale(1.025);
+  }
+}
+.gallery__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.gallery__cell {
+  position: relative;
+  aspect-ratio: 697 / 800;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* ----------------------------------------------------------------
+   STUDIO DISCIPLINES & 4 STAGES (50% vertical spine)
+---------------------------------------------------------------- */
+.spine-section {
+  padding: 144px var(--pad-x) 0;
+}
+.spine-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.spine-left {
+  padding-right: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.spine-left__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  max-width: 18ch;
+}
+.spine-left__note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 38ch;
+  line-height: 1.55;
+}
+.spine-right {
+  padding-left: calc(var(--gutter) / 2);
+}
+
+.spec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.spec-list__row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.spec-list__row:first-child { padding-top: 4px; }
+.spec-list__num {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.spec-list__name {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: block;
+}
+.spec-list__desc {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 48ch;
+}
+.spec-list__tag {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------
+   SELECTED WORKS (MORE WORKS 2-COLUMN CARDS, 6px GUTTER, 0px RADIUS)
+---------------------------------------------------------------- */
+.works {
+  padding: 156px var(--pad-x) 0;
+}
+.works__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.works__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.work-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 697 / 760;
+  overflow: hidden;
+  background: var(--surface);
+}
+.work-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+.work-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.48) 50%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  pointer-events: none;
+  transition: opacity 400ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover img { transform: scale(1.035); }
+}
+.work-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 28px;
+}
+.work-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.3vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: #ffffff;
+}
+.work-card__scope {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: right;
+  max-width: 24ch;
+}
+
+/* ----------------------------------------------------------------
+   FAQ (OPEN, 50% SPINE)
+---------------------------------------------------------------- */
+.faq-list {
+  display: grid;
+}
+.faq-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.faq-item:first-child { padding-top: 4px; }
+.faq-item h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.faq-item p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+
+/* ----------------------------------------------------------------
+   CONTACT / BOOKING FORM (SHARP 0px ARCHITECTURAL INPUTS)
+---------------------------------------------------------------- */
+.contact-section {
+  padding: 144px var(--pad-x) 140px;
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field--full { grid-column: 1 / -1; }
+.field label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 13px 14px;
+  font-size: 16px;
+  color: var(--ink);
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.field textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #ffffff;
+  background: var(--surface-2);
+}
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.field__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--error);
+}
+.field__error[hidden] { display: none; }
+
+.form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+.btn-submit {
+  appearance: none;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  padding: 15px 32px;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 90ms var(--ease);
+}
+.btn-submit:hover {
+  background: transparent;
+  color: #ffffff;
+}
+.btn-submit:active { transform: scale(0.985); }
+.form__note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.form__status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+  min-height: 1.2em;
+}
+.form__status:empty { display: none; }
+
+/* ----------------------------------------------------------------
+   FOOTER — GIANT MARQUEE + SIGNATURE 1px VERTICAL CENTERLINE
+---------------------------------------------------------------- */
+.footer {
+  background: #000000;
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 28px 0 12px;
+  user-select: none;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 32s linear infinite;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__item {
+  font-family: var(--font-display);
+  font-size: clamp(92px, 21vw, 310px);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-right: 0.16em;
+  color: #ffffff;
+}
+.marquee__dot {
+  display: inline-block;
+  margin: 0 0.12em;
+  transform: scale(0.55);
+  vertical-align: middle;
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.footer__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 40px var(--pad-x) 36px;
+  min-height: 440px;
+}
+.footer__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 32px;
+}
+.footer__lede {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 32ch;
+  line-height: 1.5;
+}
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer__legal a {
+  transition: color 160ms var(--ease);
+}
+.footer__legal a:hover { color: #ffffff; }
+
+.footer__right {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer__links a {
+  display: inline-block;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: #ffffff;
+}
+.footer__credits {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 40px;
+}
+.footer__credits a:hover { color: #ffffff; }
+
+/* ----------------------------------------------------------------
+   RESPONSIVE (TABLET & MOBILE)
+---------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .overview { padding: 96px var(--pad-x) 104px; }
+  .overview__top { grid-template-columns: 1fr; gap: 20px; }
+  .statement { text-indent: 0; }
+  .meta-spine { margin-top: 64px; grid-template-columns: 1fr; }
+  .meta-grid { grid-column: 1; padding-left: 0; }
+  .spine-section { padding-top: 96px; }
+  .spine-grid { grid-template-columns: 1fr; gap: 36px; }
+  .spine-right { padding-left: 0; }
+  .works { padding-top: 104px; }
+  .contact-section { padding: 96px var(--pad-x) 96px; }
+  .footer__body { min-height: 360px; }
+}
+
+@media (max-width: 639px) {
+  :root { --pad-x: 16px; }
+  .nav { grid-template-columns: 1fr auto; }
+  .nav__right { padding-left: 0; justify-content: flex-end; }
+  .nav__links, .nav__cta { display: none; }
+  .nav__toggle { display: inline-block; }
+
+  .hero__content {
+    grid-template-columns: 1fr;
+    align-content: end;
+    gap: 12px;
+    padding-bottom: 32px;
+  }
+  .hero__meta { padding-bottom: 0; }
+  .hero__title-col { padding-left: 0; }
+  .hero__h1 { font-size: clamp(46px, 14vw, 64px); }
+
+  .gallery__wide { aspect-ratio: 4 / 3; }
+  .gallery__pair { grid-template-columns: 1fr; }
+  .gallery__cell { aspect-ratio: 4 / 5; }
+
+  .works__grid { grid-template-columns: 1fr; }
+  .work-card { aspect-ratio: 4 / 5; }
+  .work-card__overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 24px 20px;
+    gap: 6px;
+  }
+  .work-card__scope { text-align: left; }
+
+  .spec-list__row {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+  .spec-list__tag { grid-column: 2; }
+
+  .form { grid-template-columns: 1fr; }
+  .btn-submit { width: 100%; }
+
+  .footer { min-height: auto; }
+  .footer__body {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    min-height: auto;
+    padding-top: 28px;
+  }
+  .footer__right {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 28px;
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero__media img, .hero__h1 { animation: none; transform: none; }
+  .marquee__track { animation: none; }
+  .roll__char, .gallery__wide img, .gallery__cell img, .work-card img { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top">Pular para o conteúdo</a>
+
+<header class="nav">
+  <div class="nav__left">
+    <a class="nav__brand" href="#top"><span class="roll" data-roll>Marvena</span></a>
+  </div>
+  <div class="nav__right">
+    <nav class="nav__links" aria-label="Principal">
+      <a class="nav__link" href="#estudio"><span class="roll" data-roll>Estúdio</span></a>
+      <a class="nav__link" href="#obras"><span class="roll" data-roll>Projetos</span></a>
+      <a class="nav__link" href="#etapas"><span class="roll" data-roll>Etapas</span></a>
+      <a class="nav__link" href="#duvidas"><span class="roll" data-roll>Dúvidas</span></a>
+    </nav>
+    <a class="nav__cta" href="#agendar"><span class="roll" data-roll>Agendar reunião</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-sheet">Menu</button>
+  </div>
+</header>
+
+<div class="mobile-sheet" id="mobile-sheet" hidden>
+  <div class="mobile-sheet__head">
+    <span class="nav__brand">Marvena</span>
+    <button class="mobile-sheet__close" type="button" aria-label="Fechar menu">Fechar</button>
+  </div>
+  <nav class="mobile-sheet__nav" aria-label="Navegação móvel">
+    <a href="#estudio">Estúdio</a>
+    <a href="#obras">Projetos</a>
+    <a href="#etapas">Etapas</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#agendar">Agendar reunião</a>
+  </nav>
+  <div class="mobile-sheet__foot">Marvena Arquitetura — Atendimento com hora marcada</div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__media">
+      <img src="assets/img/photo-f52677850.jpg"
+           srcset="assets/img/photo-f52677850-500.jpg 500w, assets/img/photo-f52677850-960.jpg 960w, assets/img/photo-f52677850.jpg 1280w"
+           sizes="100vw"
+           width="1280" height="962"
+           alt="Escada helicoidal estrutural em madeira com iluminação quente embutida sob os degraus"
+           fetchpriority="high" decoding="async"
+           data-source="stand-in" data-subject="architecture">
+    </div>
+    <div class="hero__vignette" aria-hidden="true"></div>
+    <div class="hero__content">
+      <div class="hero__meta">Arquitetura residencial e comercial — 4 etapas</div>
+      <div class="hero__title-col">
+        <h1 class="hero__h1" id="hero-h">Marvena</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL OVERVIEW + 2x2 METADATA ON 50% SPINE -->
+  <section class="overview" id="estudio" aria-labelledby="estudio-label">
+    <div class="overview__top">
+      <p class="eyebrow" id="estudio-label">Estúdio</p>
+      <p class="statement">Desenvolvemos projetos residenciais, reformas estruturais e espaços de trabalho com rigor construtivo, da leitura do terreno ao caderno executivo de obra em 4 etapas.</p>
+    </div>
+
+    <div class="meta-spine">
+      <dl class="meta-grid">
+        <div class="meta-item">
+          <dt>Atuação</dt>
+          <dd>Casas novas, reformas estruturais, interiores e comercial</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Método</dt>
+          <dd>4 fases técnicas do estudo preliminar à obra</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Entregas</dt>
+          <dd>Projeto legal CAU, pranchas cotadas e compatibilização</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Reunião inicial</dt>
+          <dd><a class="meta-link" href="#agendar">Agendar conversa</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- EDITORIAL GALLERY: FULL-BLEED + 2-COLUMN 6px GUTTER -->
+  <section class="gallery" aria-label="Galeria arquitetônica">
+    <div class="gallery__wide">
+      <img src="assets/img/client-casa-noturna.jpg"
+           width="1024" height="576"
+           alt="Fachada noturna de residência contemporânea em concreto cinza e iluminação arquitetônica quente"
+           loading="lazy" decoding="async"
+           data-source="client" data-subject="architecture">
+    </div>
+    <div class="gallery__pair">
+      <div class="gallery__cell">
+        <img src="assets/img/photo-f154960431-1280.jpg"
+             srcset="assets/img/photo-f154960431-500.jpg 500w, assets/img/photo-f154960431-960.jpg 960w, assets/img/photo-f154960431-1280.jpg 1280w"
+             sizes="(max-width: 639px) 100vw, 50vw"
+             width="1280" height="1707"
+             alt="Átrio monumental com escada de concreto claro e maquete de estudo sobre mesa de madeira no térreo"
+             loading="lazy" decoding="async"
+             data-source="stand-in" data-subject="architecture">
+      </div>
+      <div class="gallery__cell">
+        <img src="assets/img/client-casa-brise.jpg"
+             width="765" height="956"
+             alt="Residência contemporânea branca com volume em balanço e brises verticais de madeira sob céu azul"
+             loading="lazy" decoding="async"
+             data-source="client" data-subject="architecture">
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 STAGES & SERVICES ON 50% VERTICAL SPINE -->
+  <section class="spine-section" id="etapas" aria-labelledby="etapas-h">
+    <div class="spine-grid">
+      <div class="spine-left">
+        <div>
+          <p class="eyebrow eyebrow--muted">Processo técnico</p>
+          <h2 class="spine-left__title" id="etapas-h" style="margin-top: 16px;">Quatro etapas do terreno à obra</h2>
+        </div>
+        <p class="spine-left__note">Cada fase termina com revisão formal das pranchas e aprovação do cliente antes da abertura da etapa seguinte.</p>
+      </div>
+      <div class="spine-right">
+        <ol class="spec-list">
+          <li class="spec-list__row">
+            <span class="spec-list__num">01</span>
+            <div>
+              <span class="spec-list__name">Estudo preliminar</span>
+              <p class="spec-list__desc">Levantamento topográfico ou métrico, orientação solar, programa de necessidades e implantação volumétrica.</p>
+            </div>
+            <span class="spec-list__tag">Plantas e cortes</span>
+          </li>
+          <li class="spec-list__row">
+            <span class="spec-list__num">02</span>
+            <div>
+              <span class="spec-list__name">Anteprojeto e projeto legal</span>
+              <p class="spec-list__desc">Definição de fachada, sistema construtivo, compatibilização estrutural e pranchas para aprovação em prefeitura.</p>
+            </div>
+            <span class="spec-list__tag">Aprovação CAU</span>
+          </li>
+          <li class="spec-list__row">
+            <span class="spec-list__num">03</span>
+            <div>
+              <span class="spec-list__name">Projeto executivo</span>
+              <p class="spec-list__desc">Caderno cotado de alvenaria, pontos elétricos, hidráulica, forros, paginação de pisos e marcenaria fixa.</p>
+            </div>
+            <span class="spec-list__tag">Detalhamento</span>
+          </li>
+          <li class="spec-list__row">
+            <span class="spec-list__num">04</span>
+            <div>
+              <span class="spec-list__name">Acompanhamento técnico</span>
+              <p class="spec-list__desc">Visitas programadas ao canteiro para conferir execução fiel às pranchas e sanar dúvidas da equipe de obra.</p>
+            </div>
+            <span class="spec-list__tag">Visitas em obra</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORKS (2-COLUMN FULL-BLEED CARDS, 6px GUTTER) -->
+  <section class="works" id="obras" aria-labelledby="obras-h">
+    <div class="works__bar">
+      <h2 class="eyebrow" id="obras-h">Obras e tipologias</h2>
+      <a class="eyebrow meta-link" href="#agendar">Iniciar projeto</a>
+    </div>
+    <div class="works__grid">
+      <a class="work-card" href="#agendar">
+        <img src="assets/img/photo-f101213588-960.jpg"
+             srcset="assets/img/photo-f101213588-960.jpg 960w"
+             sizes="(max-width: 639px) 100vw, 50vw"
+             width="960" height="640"
+             alt="Residência suspensa sobre pilares e muro de pedra com grandes aberturas horizontais"
+             loading="lazy" decoding="async"
+             data-source="stand-in" data-subject="architecture">
+        <div class="work-card__overlay">
+          <h3 class="work-card__title">Casa em Balanço</h3>
+          <span class="work-card__scope">Residencial, Estrutura, Executivo</span>
+        </div>
+      </a>
+      <a class="work-card" href="#agendar">
+        <img src="assets/img/photo-f40344812-960.jpg"
+             srcset="assets/img/photo-f40344812-960.jpg 960w"
+             sizes="(max-width: 639px) 100vw, 50vw"
+             width="960" height="640"
+             alt="Pavilhão térreo em alvenaria branca com cobertura inclinada e acesso protegido do sol"
+             loading="lazy" decoding="async"
+             data-source="stand-in" data-subject="architecture">
+        <div class="work-card__overlay">
+          <h3 class="work-card__title">Pavilhão Alvenaria</h3>
+          <span class="work-card__scope">Planta térrea, Insolação, Obra</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ ON 50% SPINE -->
+  <section class="spine-section" id="duvidas" aria-labelledby="duvidas-h">
+    <div class="spine-grid">
+      <div class="spine-left">
+        <div>
+          <p class="eyebrow eyebrow--muted">Condições</p>
+          <h2 class="spine-left__title" id="duvidas-h" style="margin-top: 16px;">Dúvidas frequentes</h2>
+        </div>
+        <p class="spine-left__note">Escopo de contratação, aprovações legais e forma de atendimento do escritório.</p>
+      </div>
+      <div class="spine-right">
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Como o orçamento do projeto é calculado?</h3>
+            <p>Pela área de intervenção, complexidade estrutural e disciplinas contratadas. A proposta técnica sai após a reunião inicial e a leitura da planta ou matrícula.</p>
+          </div>
+          <div class="faq-item">
+            <h3>O escritório cuida da aprovação na prefeitura?</h3>
+            <p>Sim. Elaboramos as pranchas do projeto legal conforme o código de obras local e emitimos o registro de responsabilidade técnica junto ao CAU.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Vocês executam a obra ou entregam apenas o projeto?</h3>
+            <p>Entregamos o projeto executivo completo e realizamos visitas técnicas programadas ao canteiro. A contratação da construtora fica direta com o cliente.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Vocês atendem reformas parciais de apartamentos?</h3>
+            <p>Atendemos reformas completas com revisão de planta, elétrica, hidráulica e marcenaria integrada. Não pegamos consultorias pontuais de um único cômodo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / BOOKING ON 50% SPINE -->
+  <section class="contact-section" id="agendar" aria-labelledby="agendar-h">
+    <div class="spine-grid">
+      <div class="spine-left">
+        <div>
+          <p class="eyebrow eyebrow--muted">Contato</p>
+          <h2 class="spine-left__title" id="agendar-h" style="margin-top: 16px;">Agendar reunião</h2>
+        </div>
+        <p class="spine-left__note">Informe o tipo de obra e a localização do terreno ou imóvel. Usamos esses dados para preparar a pauta da primeira conversa técnica.</p>
+      </div>
+      <div class="spine-right">
+        <form class="form" id="booking-form" action="mailto:contato@marvena.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+          <div class="field">
+            <label for="f-name">Nome</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Escreva seu nome completo para registrarmos a reunião.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Escreva um e-mail válido com @ para enviarmos a confirmação.</p>
+          </div>
+          <div class="field">
+            <label for="f-type">Tipo de projeto</label>
+            <input id="f-type" name="project_type" type="text" autocomplete="off" required aria-describedby="f-type-err">
+            <p class="field__error" id="f-type-err" hidden>Informe se é casa nova, reforma estrutural, interiores ou comercial.</p>
+          </div>
+          <div class="field">
+            <label for="f-city">Cidade e bairro</label>
+            <input id="f-city" name="location" type="text" autocomplete="address-level2" required aria-describedby="f-city-err">
+            <p class="field__error" id="f-city-err" hidden>Informe a cidade e o bairro onde fica o terreno ou imóvel.</p>
+          </div>
+          <div class="field field--full">
+            <label for="f-notes">Resumo do terreno ou imóvel</label>
+            <textarea id="f-notes" name="notes" rows="3" required aria-describedby="f-notes-err"></textarea>
+            <p class="field__error" id="f-notes-err" hidden>Descreva em poucas linhas a metragem aproximada ou o que pretende construir.</p>
+          </div>
+          <div class="form__actions">
+            <button class="btn-submit" type="submit">Agendar reunião</button>
+            <p class="form__note">Atendimento com hora marcada em dias úteis.</p>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER: GIANT CONTINUOUS MARQUEE + SIGNATURE 1px VERTICAL CENTERLINE -->
+<footer class="footer" id="contact">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span class="marquee__item">Marvena<span class="marquee__dot">&bull;</span>Marvena<span class="marquee__dot">&bull;</span></span>
+      <span class="marquee__item">Marvena<span class="marquee__dot">&bull;</span>Marvena<span class="marquee__dot">&bull;</span></span>
+    </div>
+  </div>
+
+  <div class="footer__body">
+    <div class="footer__left">
+      <p class="footer__lede">Estúdio de arquitetura para projetos residenciais, reformas estruturais e espaços comerciais.</p>
+      <div class="footer__legal">
+        <span>&copy; 2026 Marvena Arquitetura</span>
+        <a href="privacy.html">Privacidade</a>
+        <a href="terms.html">Termos</a>
+      </div>
+    </div>
+    <div class="footer__right">
+      <ul class="footer__links">
+        <li><a href="#estudio"><span class="roll" data-roll>Estúdio</span></a></li>
+        <li><a href="#obras"><span class="roll" data-roll>Projetos</span></a></li>
+        <li><a href="#etapas"><span class="roll" data-roll>Etapas</span></a></li>
+        <li><a href="#duvidas"><span class="roll" data-roll>Dúvidas</span></a></li>
+        <li><a href="#agendar"><span class="roll" data-roll>Agendar reunião</span></a></li>
+      </ul>
+      <div class="footer__credits">
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Split-character roll hover enhancement (keeps accessible label clean)
+  document.querySelectorAll('[data-roll]').forEach((el) => {
+    const text = el.textContent || '';
+    if (!text) return;
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    [...text].forEach((ch, idx) => {
+      const span = document.createElement('span');
+      span.className = 'roll__char';
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--i', idx);
+      const glyph = ch === ' ' ? '\u00A0' : ch;
+      span.textContent = glyph;
+      span.setAttribute('data-c', glyph);
+      el.appendChild(span);
+    });
+  });
+
+  // Mobile sheet menu
+  const toggle = document.querySelector('.nav__toggle');
+  const sheet = document.getElementById('mobile-sheet');
+  const closeBtn = document.querySelector('.mobile-sheet__close');
+  const setOpen = (open) => {
+    if (!sheet || !toggle) return;
+    sheet.hidden = !open;
+    requestAnimationFrame(() => sheet.classList.toggle('is-open', open));
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle?.addEventListener('click', () => setOpen(true));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  sheet?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sheet && !sheet.hidden) setOpen(false);
+  });
+
+  // Form validation (errors under their fields, focus first invalid)
+  const form = document.getElementById('booking-form');
+  const status = form?.querySelector('[data-form-status]');
+  form?.addEventListener('submit', (e) => {
+    const fields = [...form.querySelectorAll('input[required], textarea[required]')];
+    let firstBad = null;
+    let badCount = 0;
+    fields.forEach((input) => {
+      const err = document.getElementById(input.getAttribute('aria-describedby') || '');
+      const val = input.value.trim();
+      const valid = input.type === 'email'
+        ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
+        : val.length > 0;
+      input.setAttribute('aria-invalid', String(!valid));
+      if (err) err.hidden = valid;
+      if (!valid) {
+        badCount++;
+        if (!firstBad) firstBad = input;
+      }
+    });
+    if (badCount > 0) {
+      e.preventDefault();
+      if (status) {
+        status.textContent = badCount === 1
+          ? 'Corrija o campo destacado acima antes de enviar.'
+          : `Corrija os ${badCount} campos destacados acima antes de enviar.`;
+      }
+      firstBad?.focus();
+    } else if (status) {
+      status.textContent = 'Abrindo seu aplicativo de e-mail com os dados preenchidos.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
